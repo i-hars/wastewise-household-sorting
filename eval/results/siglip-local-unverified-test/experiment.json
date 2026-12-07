@@ -1,0 +1,259 @@
+{
+  "experiment_id": "siglip-local-unverified-test-20261207T004100Z-76635e0a",
+  "created_at": "2026-12-07T00:41:00.202081+00:00",
+  "task": "zero_shot_visual_classification",
+  "model_name": "google/siglip-base-patch16-224",
+  "model_revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "dataset_source": "unverified local dataset",
+  "dataset_provenance": {
+    "status": "unverified",
+    "candidate_source_url": "https://www.kaggle.com/datasets/glhdamar/new-trash-classfication-dataset",
+    "candidate_source_url_status": "unverified_for_local_tree",
+    "release_version": null,
+    "release_date": null,
+    "license_status": "not_checked",
+    "license_name": null,
+    "license_url": null,
+    "note": "The candidate Kaggle URL is retained from prior project context, but has not been matched to this local copy. License status was not checked."
+  },
+  "split": "test",
+  "split_seed": 42,
+  "sample_count": 1260,
+  "class_prompts": [
+    {
+      "category": "cardboard",
+      "prompt": "cardboard boxes and corrugated cardboard waste"
+    },
+    {
+      "category": "e-waste",
+      "prompt": "electronic waste such as devices and appliances"
+    },
+    {
+      "category": "glass",
+      "prompt": "glass bottles and jars"
+    },
+    {
+      "category": "metal",
+      "prompt": "metal items and containers"
+    },
+    {
+      "category": "organic",
+      "prompt": "food scraps and organic waste"
+    },
+    {
+      "category": "paper",
+      "prompt": "paper sheets, newspapers, and office paper waste"
+    },
+    {
+      "category": "plastic",
+      "prompt": "plastic waste and plastic packaging"
+    },
+    {
+      "category": "textile",
+      "prompt": "textile waste such as clothing and shoes"
+    },
+    {
+      "category": "trash",
+      "prompt": "mixed household trash"
+    }
+  ],
+  "metrics": {
+    "sample_count": 1260,
+    "top1_accuracy": 0.6428571428571429,
+    "top3_accuracy": 0.8888888888888888,
+    "macro_f1": 0.6287555344184341,
+    "weighted_f1": 0.6293662993957929,
+    "per_class": {
+      "cardboard": {
+        "precision": 0.975609756097561,
+        "recall": 0.5970149253731343,
+        "f1": 0.7407407407407406,
+        "support": 134,
+        "predicted_count": 82
+      },
+      "e-waste": {
+        "precision": 0.78,
+        "recall": 0.5234899328859061,
+        "f1": 0.6265060240963854,
+        "support": 149,
+        "predicted_count": 100
+      },
+      "glass": {
+        "precision": 0.8881118881118881,
+        "recall": 0.8943661971830986,
+        "f1": 0.8912280701754385,
+        "support": 142,
+        "predicted_count": 143
+      },
+      "metal": {
+        "precision": 0.3159509202453988,
+        "recall": 0.762962962962963,
+        "f1": 0.44685466377440347,
+        "support": 135,
+        "predicted_count": 326
+      },
+      "organic": {
+        "precision": 0.8633093525179856,
+        "recall": 0.8275862068965517,
+        "f1": 0.8450704225352113,
+        "support": 145,
+        "predicted_count": 139
+      },
+      "paper": {
+        "precision": 0.7608695652173914,
+        "recall": 0.546875,
+        "f1": 0.6363636363636365,
+        "support": 128,
+        "predicted_count": 92
+      },
+      "plastic": {
+        "precision": 0.4577114427860697,
+        "recall": 0.6917293233082706,
+        "f1": 0.5508982035928144,
+        "support": 133,
+        "predicted_count": 201
+      },
+      "textile": {
+        "precision": 0.845679012345679,
+        "recall": 0.9256756756756757,
+        "f1": 0.8838709677419355,
+        "support": 148,
+        "predicted_count": 162
+      },
+      "trash": {
+        "precision": 0.2,
+        "recall": 0.02054794520547945,
+        "f1": 0.03726708074534161,
+        "support": 146,
+        "predicted_count": 15
+      }
+    },
+    "confusion_matrix": {
+      "cardboard": {
+        "cardboard": 80,
+        "e-waste": 0,
+        "glass": 0,
+        "metal": 12,
+        "organic": 3,
+        "paper": 11,
+        "plastic": 26,
+        "textile": 2,
+        "trash": 0
+      },
+      "e-waste": {
+        "cardboard": 0,
+        "e-waste": 78,
+        "glass": 0,
+        "metal": 66,
+        "organic": 0,
+        "paper": 4,
+        "plastic": 1,
+        "textile": 0,
+        "trash": 0
+      },
+      "glass": {
+        "cardboard": 0,
+        "e-waste": 0,
+        "glass": 127,
+        "metal": 6,
+        "organic": 1,
+        "paper": 0,
+        "plastic": 8,
+        "textile": 0,
+        "trash": 0
+      },
+      "metal": {
+        "cardboard": 0,
+        "e-waste": 0,
+        "glass": 0,
+        "metal": 103,
+        "organic": 3,
+        "paper": 0,
+        "plastic": 25,
+        "textile": 1,
+        "trash": 3
+      },
+      "organic": {
+        "cardboard": 0,
+        "e-waste": 0,
+        "glass": 3,
+        "metal": 12,
+        "organic": 120,
+        "paper": 0,
+        "plastic": 3,
+        "textile": 4,
+        "trash": 3
+      },
+      "paper": {
+        "cardboard": 0,
+        "e-waste": 1,
+        "glass": 0,
+        "metal": 13,
+        "organic": 3,
+        "paper": 70,
+        "plastic": 29,
+        "textile": 9,
+        "trash": 3
+      },
+      "plastic": {
+        "cardboard": 0,
+        "e-waste": 0,
+        "glass": 13,
+        "metal": 20,
+        "organic": 3,
+        "paper": 1,
+        "plastic": 92,
+        "textile": 2,
+        "trash": 2
+      },
+      "textile": {
+        "cardboard": 0,
+        "e-waste": 0,
+        "glass": 0,
+        "metal": 9,
+        "organic": 0,
+        "paper": 0,
+        "plastic": 1,
+        "textile": 137,
+        "trash": 1
+      },
+      "trash": {
+        "cardboard": 2,
+        "e-waste": 21,
+        "glass": 0,
+        "metal": 85,
+        "organic": 6,
+        "paper": 6,
+        "plastic": 16,
+        "textile": 7,
+        "trash": 3
+      }
+    },
+    "failed_inference_count": 0
+  },
+  "failure_review_queue_count": 450,
+  "performance": {
+    "model_load_seconds_process_cold": 30.793978200061247,
+    "first_inference_seconds_included_in_samples": 3.2884669001214206,
+    "preprocessing_seconds": {
+      "median": 0.001460100058466196,
+      "p95": 0.00611159997060895
+    },
+    "classification_seconds_including_preprocessing": {
+      "median": 2.020030399900861,
+      "p95": 2.512818600051105
+    },
+    "evaluation_wall_seconds": 2359.873782000039,
+    "process_rss_mb_before": null,
+    "process_rss_mb_after": null,
+    "memory_measurement": "psutil unavailable"
+  },
+  "limitations": [
+    "Source-folder labels are not independently human-verified ground truth.",
+    "The local dataset source and release version are unverified; license status is not_checked.",
+    "No threshold or prompt tuning was performed on the test split.",
+    "Scores are normalized cosine ranking values, not calibrated confidence.",
+    "Image processing was sequential on the current CPU/GPU environment.",
+    "Failure reasons require human image review; this report does not infer them."
+  ]
+}

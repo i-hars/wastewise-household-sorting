@@ -1,0 +1,421 @@
+{
+  "experiment_id": "profile-20261207T004315Z-38126596",
+  "created_at": "2026-12-07T00:43:15.071125+00:00",
+  "dataset_source": "unverified local dataset",
+  "dataset_provenance": {
+    "status": "unverified",
+    "candidate_source_url": "https://www.kaggle.com/datasets/glhdamar/new-trash-classfication-dataset",
+    "candidate_source_url_status": "unverified_for_local_tree",
+    "release_version": null,
+    "release_date": null,
+    "license_status": "not_checked",
+    "license_name": null,
+    "license_url": null,
+    "note": "The candidate Kaggle URL is retained from prior project context, but has not been matched to this local copy. License status was not checked."
+  },
+  "split": "test; selected deterministically and used for profiling only",
+  "seed": 42,
+  "selected_image_count": 12,
+  "repeat_count_per_image": 2,
+  "api_request_count": 73,
+  "model_name": "google/siglip-base-patch16-224",
+  "model_revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "device": "cpu",
+  "model_was_loaded_before_profile": false,
+  "model_load_seconds": 11.085081299999729,
+  "first_inference_after_model_load_seconds": 2.551640799967572,
+  "warm_inference_seconds": {
+    "sample_count": 23,
+    "median": 1.2760952000971884,
+    "p95": 1.5342586000915617
+  },
+  "health_api_seconds": 0.15200100000947714,
+  "latency_summaries": {
+    "preprocessing_seconds": {
+      "sample_count": 12,
+      "median": 0.0011219000443816185,
+      "p95": 0.04610430006869137
+    },
+    "classify_api_seconds": {
+      "sample_count": 24,
+      "median": 1.2849101499887183,
+      "p95": 1.5832053998019546
+    },
+    "retrieve_api_seconds": {
+      "sample_count": 24,
+      "median": 0.003610100015066564,
+      "p95": 0.00566580006852746
+    },
+    "answer_api_seconds": {
+      "sample_count": 24,
+      "median": 1.2842192000243813,
+      "p95": 1.5474026000592858
+    }
+  },
+  "memory": {
+    "before_model_load": {
+      "rss_mb": null,
+      "peak_working_set_mb": null
+    },
+    "after_model_load": {
+      "rss_mb": null,
+      "peak_working_set_mb": null
+    },
+    "after_requests": {
+      "rss_mb": null,
+      "peak_working_set_mb": null
+    },
+    "note": "RSS is sampled; peak working set is reported only when exposed by psutil."
+  },
+  "requests": [
+    {
+      "image_id": "946def684ee3e9813d4a7367",
+      "city": "duesseldorf",
+      "language": "en",
+      "repeat": 1,
+      "source_category": "cardboard",
+      "classify_api_seconds": 2.551640799967572,
+      "retrieve_api_seconds": 0.012269199825823307,
+      "answer_api_seconds": 2.225689399987459,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "duesseldorf",
+        "duesseldorf"
+      ]
+    },
+    {
+      "image_id": "946def684ee3e9813d4a7367",
+      "city": "bonn",
+      "language": "de",
+      "repeat": 2,
+      "source_category": "cardboard",
+      "classify_api_seconds": 1.364335099933669,
+      "retrieve_api_seconds": 0.0035464998800307512,
+      "answer_api_seconds": 1.3447913001291454,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "bonn",
+        "bonn"
+      ]
+    },
+    {
+      "image_id": "50d5d67065b52cb2dc85cad3",
+      "city": "bonn",
+      "language": "de",
+      "repeat": 1,
+      "source_category": "e-waste",
+      "classify_api_seconds": 1.4108289999421686,
+      "retrieve_api_seconds": 0.0034982000943273306,
+      "answer_api_seconds": 1.2896596000064164,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "bonn",
+        "bonn"
+      ]
+    },
+    {
+      "image_id": "50d5d67065b52cb2dc85cad3",
+      "city": "duesseldorf",
+      "language": "tr",
+      "repeat": 2,
+      "source_category": "e-waste",
+      "classify_api_seconds": 1.3054986000061035,
+      "retrieve_api_seconds": 0.003608100116252899,
+      "answer_api_seconds": 1.3592277001589537,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "duesseldorf",
+        "duesseldorf"
+      ]
+    },
+    {
+      "image_id": "8b5a1b5673e762fac9750cf6",
+      "city": "duesseldorf",
+      "language": "tr",
+      "repeat": 1,
+      "source_category": "glass",
+      "classify_api_seconds": 1.3627779998350888,
+      "retrieve_api_seconds": 0.0031437999568879604,
+      "answer_api_seconds": 1.2747369999997318,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "duesseldorf",
+        "duesseldorf"
+      ]
+    },
+    {
+      "image_id": "8b5a1b5673e762fac9750cf6",
+      "city": "bonn",
+      "language": "en",
+      "repeat": 2,
+      "source_category": "glass",
+      "classify_api_seconds": 1.2992624000180513,
+      "retrieve_api_seconds": 0.003969000186771154,
+      "answer_api_seconds": 1.26747369999066,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "bonn",
+        "bonn"
+      ]
+    },
+    {
+      "image_id": "3c1c600ef3c349d0d9d7685c",
+      "city": "bonn",
+      "language": "en",
+      "repeat": 1,
+      "source_category": "metal",
+      "classify_api_seconds": 1.209260400151834,
+      "retrieve_api_seconds": 0.0031963998917490244,
+      "answer_api_seconds": 1.338454999960959,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "bonn",
+        "bonn"
+      ]
+    },
+    {
+      "image_id": "3c1c600ef3c349d0d9d7685c",
+      "city": "duesseldorf",
+      "language": "de",
+      "repeat": 2,
+      "source_category": "metal",
+      "classify_api_seconds": 1.2760952000971884,
+      "retrieve_api_seconds": 0.0028248000890016556,
+      "answer_api_seconds": 1.2134940999094397,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "duesseldorf",
+        "duesseldorf"
+      ]
+    },
+    {
+      "image_id": "f2e63c98bf5637ae9d266016",
+      "city": "duesseldorf",
+      "language": "de",
+      "repeat": 1,
+      "source_category": "organic",
+      "classify_api_seconds": 1.185079799965024,
+      "retrieve_api_seconds": 0.0029146000742912292,
+      "answer_api_seconds": 1.200943199917674,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "duesseldorf",
+        "duesseldorf"
+      ]
+    },
+    {
+      "image_id": "f2e63c98bf5637ae9d266016",
+      "city": "bonn",
+      "language": "tr",
+      "repeat": 2,
+      "source_category": "organic",
+      "classify_api_seconds": 1.2212354000657797,
+      "retrieve_api_seconds": 0.005480400053784251,
+      "answer_api_seconds": 1.318269700044766,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "bonn",
+        "bonn"
+      ]
+    },
+    {
+      "image_id": "49bf9356f7fdb1368760bece",
+      "city": "bonn",
+      "language": "tr",
+      "repeat": 1,
+      "source_category": "paper",
+      "classify_api_seconds": 1.2965234001167119,
+      "retrieve_api_seconds": 0.003789499867707491,
+      "answer_api_seconds": 1.2515546998474747,
+      "answer_route": "unknown",
+      "evidence_cities": []
+    },
+    {
+      "image_id": "49bf9356f7fdb1368760bece",
+      "city": "duesseldorf",
+      "language": "en",
+      "repeat": 2,
+      "source_category": "paper",
+      "classify_api_seconds": 1.262308199889958,
+      "retrieve_api_seconds": 0.0046554000582546,
+      "answer_api_seconds": 1.332487199921161,
+      "answer_route": "unknown",
+      "evidence_cities": []
+    },
+    {
+      "image_id": "f62a3447e04dbed50efd5bf8",
+      "city": "duesseldorf",
+      "language": "en",
+      "repeat": 1,
+      "source_category": "plastic",
+      "classify_api_seconds": 1.3490943999495357,
+      "retrieve_api_seconds": 0.0025802000891417265,
+      "answer_api_seconds": 1.28195929992944,
+      "answer_route": "unknown",
+      "evidence_cities": []
+    },
+    {
+      "image_id": "f62a3447e04dbed50efd5bf8",
+      "city": "bonn",
+      "language": "de",
+      "repeat": 2,
+      "source_category": "plastic",
+      "classify_api_seconds": 1.5342586000915617,
+      "retrieve_api_seconds": 0.0031985000241547823,
+      "answer_api_seconds": 1.5474026000592858,
+      "answer_route": "unknown",
+      "evidence_cities": []
+    },
+    {
+      "image_id": "06ce7305b1f680765a5fb4b1",
+      "city": "bonn",
+      "language": "de",
+      "repeat": 1,
+      "source_category": "textile",
+      "classify_api_seconds": 1.2715882000047714,
+      "retrieve_api_seconds": 0.003612099913880229,
+      "answer_api_seconds": 1.2579087999183685,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "bonn",
+        "bonn"
+      ]
+    },
+    {
+      "image_id": "06ce7305b1f680765a5fb4b1",
+      "city": "duesseldorf",
+      "language": "tr",
+      "repeat": 2,
+      "source_category": "textile",
+      "classify_api_seconds": 1.220365900080651,
+      "retrieve_api_seconds": 0.0038445000536739826,
+      "answer_api_seconds": 1.277204800164327,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "duesseldorf",
+        "duesseldorf"
+      ]
+    },
+    {
+      "image_id": "81db010509a9682a1fda1225",
+      "city": "duesseldorf",
+      "language": "tr",
+      "repeat": 1,
+      "source_category": "trash",
+      "classify_api_seconds": 1.2448249999433756,
+      "retrieve_api_seconds": 0.003969199955463409,
+      "answer_api_seconds": 1.2600852998439223,
+      "answer_route": "unknown",
+      "evidence_cities": []
+    },
+    {
+      "image_id": "81db010509a9682a1fda1225",
+      "city": "bonn",
+      "language": "en",
+      "repeat": 2,
+      "source_category": "trash",
+      "classify_api_seconds": 1.5832053998019546,
+      "retrieve_api_seconds": 0.00411320012062788,
+      "answer_api_seconds": 1.2864791001193225,
+      "answer_route": "unknown",
+      "evidence_cities": []
+    },
+    {
+      "image_id": "7fc3113b230fc5daf517f149",
+      "city": "bonn",
+      "language": "en",
+      "repeat": 1,
+      "source_category": "cardboard",
+      "classify_api_seconds": 1.458995700115338,
+      "retrieve_api_seconds": 0.00566580006852746,
+      "answer_api_seconds": 1.2375294000376016,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "bonn",
+        "bonn"
+      ]
+    },
+    {
+      "image_id": "7fc3113b230fc5daf517f149",
+      "city": "duesseldorf",
+      "language": "de",
+      "repeat": 2,
+      "source_category": "cardboard",
+      "classify_api_seconds": 1.2560504998546094,
+      "retrieve_api_seconds": 0.00380500010214746,
+      "answer_api_seconds": 1.3121474999934435,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "duesseldorf",
+        "duesseldorf"
+      ]
+    },
+    {
+      "image_id": "02db64fe3124978154183d5f",
+      "city": "duesseldorf",
+      "language": "de",
+      "repeat": 1,
+      "source_category": "e-waste",
+      "classify_api_seconds": 1.2699963999912143,
+      "retrieve_api_seconds": 0.003083599964156747,
+      "answer_api_seconds": 1.267703700112179,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "duesseldorf",
+        "duesseldorf"
+      ]
+    },
+    {
+      "image_id": "02db64fe3124978154183d5f",
+      "city": "bonn",
+      "language": "tr",
+      "repeat": 2,
+      "source_category": "e-waste",
+      "classify_api_seconds": 1.2539423000998795,
+      "retrieve_api_seconds": 0.0033016998786479235,
+      "answer_api_seconds": 1.3277010000310838,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "bonn",
+        "bonn"
+      ]
+    },
+    {
+      "image_id": "987076b9dd229d20e14f883d",
+      "city": "bonn",
+      "language": "tr",
+      "repeat": 1,
+      "source_category": "glass",
+      "classify_api_seconds": 1.2291450998745859,
+      "retrieve_api_seconds": 0.0035707999486476183,
+      "answer_api_seconds": 1.4573902999982238,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "bonn",
+        "bonn"
+      ]
+    },
+    {
+      "image_id": "987076b9dd229d20e14f883d",
+      "city": "duesseldorf",
+      "language": "en",
+      "repeat": 2,
+      "source_category": "glass",
+      "classify_api_seconds": 1.2937250998802483,
+      "retrieve_api_seconds": 0.0036376998759806156,
+      "answer_api_seconds": 1.2795331000816077,
+      "answer_route": "unknown",
+      "evidence_cities": [
+        "duesseldorf",
+        "duesseldorf"
+      ]
+    }
+  ],
+  "gemini_calls": 0,
+  "limitations": [
+    "Profile is local to this machine and Python environment.",
+    "The same test images are repeated; latency percentiles are not independent observations.",
+    "Source-folder labels are not used to evaluate correctness in this profile.",
+    "No threshold or prompt tuning is performed."
+  ]
+}

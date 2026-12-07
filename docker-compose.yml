@@ -1,0 +1,80 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  api:
+    build:
+      context: .
+      args:
+        INSTALL_MODELS: "${INSTALL_MODELS:-true}"
+    restart: unless-stopped
+    environment:
+      WW_DATA: /app/data
+      QDRANT_URL: "${WW_QDRANT_URL-}"
+      QDRANT_API_KEY: "${QDRANT_API_KEY:-}"
+      QDRANT_LOCAL: "${QDRANT_LOCAL:-false}"
+      QDRANT_COLLECTION: wastewise
+      CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}"
+      HF_HOME: /cache/huggingface
+      CLIP_MODEL: "${CLIP_MODEL:-openai/clip-vit-base-patch32}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+      ANSWER_USE_GEMINI: "${ANSWER_USE_GEMINI:-false}"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - hf_cache:/cache/huggingface
+    depends_on:
+      - qdrant
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_MAX_IMAGE_BYTES: "${MAX_IMAGE_BYTES:-10485760}"
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5678/
+      N8N_SECURE_COOKIE: "false"
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - api
+
+volumes:
+  qdrant_data:
+  hf_cache:
+  n8n_data:
+

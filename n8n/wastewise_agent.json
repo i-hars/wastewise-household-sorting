@@ -1,0 +1,86 @@
+{
+  "name": "WasteWise photo and question assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wastewise",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "5b44ef48-3c88-4ee3-a886-b3b50bfef610",
+      "name": "WasteWise Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "c799161f-1641-4717-926f-8b6441952110"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nfor (let index = 0; index < items.length; index++) {\n  const item = items[index];\n  const incoming = item.json.body ?? item.json;\n  const body = {\n    question: incoming.question ?? '',\n    city: incoming.city ?? 'duesseldorf',\n    language: incoming.language ?? 'auto',\n  };\n  if (item.binary?.image) {\n    const buffer = await this.helpers.getBinaryDataBuffer(index, 'image');\n    body.image_base64 = buffer.toString('base64');\n  }\n  items[index] = { json: body };\n}\nreturn items;"
+      },
+      "id": "42e5d29a-9fa1-499a-8bbf-c2e8245ca001",
+      "name": "Prepare optional image and question",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/answer",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
+        }
+      },
+      "id": "e5eb3565-7787-420a-b4f3-a961ae497021",
+      "name": "Get grounded WasteWise answer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [740, 300]
+    }
+  ],
+  "connections": {
+    "WasteWise Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare optional image and question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "Prepare optional image and question": {
+    "main": [
+      [
+        {
+          "node": "Get grounded WasteWise answer",
+          "type": "main",
+          "index": 0
+        }
+      ]
+    ]
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f79045b3-c282-4bc8-92a1-18a2318a15d0",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
+
